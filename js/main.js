@@ -8,10 +8,15 @@
      ------------------------------------------------------------------------ */
   const CATS = { ugc: 'AI UGC', anim: 'Cinematic & Animation', vsl: 'VSL', global: 'Global Language' };
   const WORKS = [
+    { id: 'edm3', title: 'Complimented in the Grocery Aisle', cat: 'ugc', style: 'AI UGC · Street Interview', dur: 79 },
     { id: 'x76', title: 'Stop Using Doorbell Cameras', cat: 'ugc', style: 'AI UGC', dur: 167, feature: true,
       desc: 'A creator-style story ad that opens on a warning and turns it into a reason to keep watching.' },
+    { id: 'edm2', title: 'The Airport Compliment', cat: 'ugc', style: 'AI UGC · Street Interview', dur: 77 },
+    { id: 'btn1', title: 'Why Would My Dentist Ask Me That?', cat: 'anim', style: 'AI Story', dur: 311, feature: true,
+      desc: 'A five-minute AI story ad — dentist chair, store aisle, bathroom sink — every scene cut to move the viewer one step closer to the product.' },
+    { id: 'edm1', title: 'That Viral Body Butter', cat: 'ugc', style: 'AI UGC', dur: 43 },
     { id: 'uh',  title: 'Wait, I Have to Ask', cat: 'ugc', style: 'AI UGC', dur: 32 },
-    { id: 'mfe', title: 'If You Bought ReHears Because of Me', cat: 'ugc', style: 'AI UGC', dur: 70 },
+    { id: 'btn2', title: '31 Years', cat: 'anim', style: 'AI Story', dur: 459 },
     { id: 'wcb', title: '30 Years of Internet Installs', cat: 'anim', style: 'Pixar Style', dur: 285, feature: true,
       desc: 'A Pixar-style character carries a full direct-response story — warmth up front, the pitch underneath.' },
     { id: 'x75', title: 'Protect Your Home From Thieves', cat: 'ugc', style: 'AI UGC · Podcast', dur: 69 },
@@ -22,14 +27,11 @@
       desc: 'A long-form VSL edit where every line of voiceover gets a picture, paced to hold attention for minutes.' },
     { id: 'wcl', title: 'I Married…', cat: 'anim', style: 'AI Story', dur: 63 },
     { id: 'wcj', title: 'I Stopped Wearing It', cat: 'anim', style: 'AI Story', dur: 40 },
-    { id: 'x74', title: 'Camera', cat: 'anim', style: 'AI Cinematic', dur: 64 },
     { id: 'qjx', title: 'Their $29 Device', cat: 'vsl', style: 'Video Sales Letter', dur: 200 },
-    { id: 'aus', title: 'Hebrew Market Cut', cat: 'global', style: 'Hebrew', dur: 115, feature: true,
-      desc: 'A fully localized cut for Hebrew-speaking audiences — voice, captions and pacing rebuilt for the market.' },
     { id: 'qjv', title: 'Wegovy Weight Regain', cat: 'global', style: 'Danish', dur: 60 },
     { id: 'qjd', title: 'Come to the Gym With Me', cat: 'global', style: 'Danish', dur: 44 },
   ];
-  const REEL = ['x76', 'wcb', 'qjs', 'mfe', 'enz', 'aus', 'uh', 'x74', 'jyn'];
+  const REEL = ['edm3', 'x76', 'edm2', 'wcb', 'btn1', 'qjs', 'edm1', 'enz', 'uh', 'btn2', 'jyn'];
   const label = w => w.style === CATS[w.cat] ? w.style : `${CATS[w.cat]} · ${w.style}`;
   const byId = Object.fromEntries(WORKS.map(w => [w.id, w]));
 
@@ -113,7 +115,7 @@
   const heroVideos = $$('.hero video');
   const track = $('.hero__track');
   if (track) {
-    const ids = ['uh', 'x76', 'wcb', 'mfe', 'enz', 'aus', 'qjs', 'x74'];
+    const ids = ['uh', 'x76', 'edm2', 'wcb', 'btn1', 'edm1', 'enz', 'qjs', 'edm3', 'btn2'];
     const html = ids.map(id => `<img src="${src.poster(id)}" alt="" loading="lazy" width="108" height="192">`).join('');
     track.innerHTML = html + html;
   }

@@ -46,7 +46,7 @@
     if (!loader) return resolve();
     if (reduced) { loader.remove(); return resolve(); }
     const count = $('[data-loader-count]', loader), arc = $('.loader__arc', loader);
-    const assets = ['uh', 'wcb', 'aus', 'x76'].map(id => new Promise(r => {
+    const assets = ['uh', 'wcb', 'btn1', 'x76'].map(id => new Promise(r => {
       const img = new Image(); img.onload = img.onerror = r; img.src = `assets/poster/${id}.jpg`;
     }));
     const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
@@ -189,7 +189,7 @@
     trailBox.className = 'hero__trail';
     trailBox.setAttribute('aria-hidden', 'true');
     heroEl.prepend(trailBox);
-    const POSTERS = ['x76', 'wcb', 'mfe', 'enz', 'qjs', 'aus', 'uh', 'x74', 'jyn', 'wcl', 'qjd', 'x75'];
+    const POSTERS = ['x76', 'edm2', 'wcb', 'btn1', 'enz', 'qjs', 'edm1', 'uh', 'btn2', 'jyn', 'edm3', 'wcl', 'qjd', 'x75'];
     // warm the cache so the first images pop instantly
     intro.then(() => POSTERS.forEach(id => { const im = new Image(); im.src = `assets/poster/${id}.jpg`; }));
     const pool = Array.from({ length: 10 }, () => {
